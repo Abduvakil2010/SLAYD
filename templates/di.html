@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplom ishi narxlari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-black text-white min-h-screen flex items-center justify-center p-6">
+<div class="max-w-7xl w-full">
+    <h1 class="text-4xl font-extrabold text-center mb-4 text-indigo-300">🎓 Diplom ishi paketlari</h1>
+    <p class="text-center text-gray-300 mb-12 text-lg">Talabalar uchun eng qulay narxlar va sifatli xizmatlar ✅</p>
+
+    <!-- 3 ta paket -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Oddiy paket -->
+        <div class="bg-white/10 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/20 hover:scale-105 transition relative">
+            <span class="absolute top-4 right-4 bg-indigo-500 text-xs px-3 py-1 rounded-full">Boshlovchilar uchun</span>
+            <h2 class="text-2xl font-bold text-indigo-300 mb-4 text-center">📘 Oddiy</h2>
+            <p class="text-gray-300 text-center mb-2">45 varoqgacha</p>
+            <p class="text-3xl font-extrabold text-center text-indigo-400 mb-6">39 999 so'm</p>
+            <ul class="space-y-2 text-sm">
+                <li>✅ Konsultatsiya (tekin)</li>
+                <li>✅ Oddiy formatlash</li>
+                <li>Manashu raqamlarga telefon qiling</li>
+                <li>95 009 95 10</li>
+            </ul>
+        </div>
+
+        <!-- Premium paket -->
+        <div class="bg-white/10 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-yellow-400 hover:scale-105 transition relative">
+            <span class="absolute top-4 right-4 bg-yellow-400 text-black text-xs px-3 py-1 rounded-full">Eng ko‘p tanlangan</span>
+            <h2 class="text-2xl font-bold text-yellow-400 mb-4 text-center">🌟 Premium</h2>
+            <p class="text-gray-300 text-center mb-2">60 varoqgacha</p>
+            <p class="text-3xl font-extrabold text-center text-yellow-300 mb-6">59 999 so‘m</p>
+            <ul class="space-y-2 text-sm">
+                <li>✅ Konsultatsiya (tekin)</li>
+                <li>✅ Mukammal formatlash</li>
+                <li>Manashu raqamlarga telefon qiling</li>
+                <li>95 009 95 10</li>
+            </ul>
+        </div>
+
+        <!-- Biznes paket -->
+        <div class="bg-white/10 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-green-400 hover:scale-105 transition relative">
+            <span class="absolute top-4 right-4 bg-green-400 text-black text-xs px-3 py-1 rounded-full">Professional</span>
+            <h2 class="text-2xl font-bold text-green-400 mb-4 text-center">💼 Biznes</h2>
+            <p class="text-gray-300 text-center mb-2">90 - 100 varoqgacha</p>
+            <p class="text-3xl font-extrabold text-center text-green-300 mb-6">69 999 so‘m </p>
+            <ul class="space-y-2 text-sm">
+                <li>✅ konsultatsiya (tekin)</li>
+                <li>✅ Professional formatlash</li>
+                <li>Manashu raqamlarga telefon qiling</li>
+                <li>95 009 95 10</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tugmalar -->
+    <div class="flex justify-between items-center mt-12">
+        <a href="{% url 'prices' %}"
+           class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-xl shadow-lg transition">
+            ⬅️ Orqaga qaytish
+        </a>
+        <a href="https://t.me/lostpixel_uzb" target="_blank"
+           class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg transition">
+            📩 Buyurtma berish
+        </a>
+    </div>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sotish e'loni</title>
+    </head>
+    <body>
+
+    <h1>Narx kelishamiz</h1>
+
+    <p>Menga telefon qiling: <strong>95 009 95 10</strong></p>
+
+    </body>
+</html>
+
+<!-- Qo'shimcha marketing yozuvlari -->
+<div class="mt-16 text-center">
+    <h3 class="text-2xl font-bold text-indigo-300 mb-4">💡 Nega bizni tanlashingiz kerak?</h3>
+    <p class="text-gray-300 max-w-3xl mx-auto">Diplom ishlaringizni professional tarzda yozib beramiz. Har bir paketda
+        sifatli tahrir, tezkor xizmat va talabga mos shakl kafolatlanadi. Talabalar uchun chegirmalar mavjud 🎉</p>
+</div>
+</div>
+</body>
+</html>

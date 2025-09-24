@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Aloqa — Abduvakil</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+          --brand: #8b5cf6; /* light purple */
+          --hover-brand: #6366f1; /* indigo */
+          --ink: #111827;
+          --muted: #6b7280;
+        }
+
+        body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background-color: #f3f4f6; }
+
+        .bg-brand { background-color: var(--brand); }
+        .bg-hover-brand:hover { background-color: var(--hover-brand); }
+        .text-brand { color: var(--brand); }
+        .text-ink { color: var(--ink); }
+        .text-muted { color: var(--muted); }
+        .border-brand { border-color: var(--brand); }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0;
+            background: #fff;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        #hero {
+            position: relative;
+            min-height: 40vh; /* Aloqa sahifasi uchun biroz kichikroq */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            background-color: var(--brand);
+        }
+
+        .card-hover-effect {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.3);
+        }
+
+        /* Formadagi inputlar uchun stil */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db; /* gray-300 */
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="text-ink">
+
+<section id="hero" class="relative">
+    <div class="absolute inset-0 z-0 bg-brand"></div>
+    <div class="absolute inset-0 z-10 flex flex-col h-full">
+        <nav class="w-full shadow-lg">
+            <ul class="flex flex-wrap justify-end gap-x-6 gap-y-2 p-4 md:px-8 text-sm font-semibold text-white">
+                <li><a href="{% url 'index' %}" class="nav-link relative pb-1 hover:text-white">Bosh sahifa</a></li>
+                <li><a href="{% url 'about' %}" class="nav-link relative pb-1 hover:text-white">Biz haqimizda</a></li>
+                <li><a href="{% url 'services' %}" class="nav-link relative pb-1 hover:text-white">Xizmatlar</a></li>
+                <li><a href="{% url 'prices' %}" class="nav-link relative pb-1 hover:text-white">Narxlar</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-link relative pb-1 text-white active">Aloqa</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex-1 flex flex-col items-center justify-center p-4">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl lg:text-5xl font-bold leading-tight">Biz bilan bog'laning</h1>
+                <p class="mt-4 text-white max-w-2xl mx-auto">
+                    Savollaringiz, takliflaringiz yoki buyurtmalar uchun bizga murojaat qiling.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mx-auto px-4 py-12 lg:py-24 max-w-4xl">
+    <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-1 rounded-2xl shadow-2xl">
+        <div class="bg-white p-8 md:p-12 rounded-2xl">
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <h2 class="text-3xl font-bold text-indigo-600 text-center">Aloqaga chiqish</h2>
+                <div class="flex space-x-4">
+                    <a href="https://t.me/abduvakil_uz" target="_blank" class="block w-12 h-12">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" class="w-full h-full">
+                    </a>
+                    <a href="https://www.instagram.com/abduvakil_uz" target="_blank" class="block w-12 h-12">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="w-full h-full rounded-lg">
+                    </a>
+                </div>
+                <p class="text-gray-500 text-center text-sm">
+                    Biz bilan ijtimoiy tarmoqlar orqali bog'laning yoki pastdagi formani to'ldiring.
+                </p>
+            </div>
+
+            <form action="#" method="POST" class="space-y-6 mt-8">
+                {% csrf_token %}
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Ism Familiya</label>
+                    <input type="text" id="name" name="name" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ismingizni kiriting" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email manzilingiz</label>
+                    <input type="email" id="email" name="email" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Emailingizni kiriting" required>
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Telefon raqamingiz</label>
+                    <input type="tel" id="phone" name="phone" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+998 XX XXX XX XX">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Xabar</label>
+                    <textarea id="message" name="message" rows="5" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Xabaringizni yozing" required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition shadow-md hover:shadow-xl">
+                        Xabarni yuborish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <div class="mt-12 text-center">
+        <h3 class="text-2xl font-bold text-brand mb-4">Aloqa ma'lumotlari</h3>
+        <p class="text-muted mb-2"><strong>Telefon:</strong> +998 90 123 45 67</p>
+        <p class="text-muted mb-2"><strong>Email:</strong> info@abduvakil.uz</p>
+        <p class="text-muted mb-2"><strong>Telegram:</strong> @abduvakil_uz</p>
+        <p class="text-muted"><strong>Manzil:</strong> Toshkent, O'zbekiston</p>
+    </div>
+</div>
+
+
+<footer class="text-center text-gray-300 text-sm py-8 bg-indigo-900">
+    © <span id="year"></span> Abduvakil — Talabalar uchun resurslar. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+

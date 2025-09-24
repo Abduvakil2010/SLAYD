@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplom ishi: Bank tizimini axborot xavfsizligi asosida himoyalash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        pre {
+            background-color: #e8e8e8;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<section>
+    <h1>Diplom ishi</h1>
+    <h2>Mavzu: Bank tizimini axborot xavfsizligi asosida himoyalash</h2>
+    <h3>Texnologiya: Python</h3>
+</section>
+
+<section>
+    <h2>1. Kirish</h2>
+    <p><strong>1.1. Mavzuning dolzarbligi:</strong> Bank tizimi zamonaviy jamiyatda moliyaviy operatsiyalarni amalga oshirishning asosiy vositasi hisoblanadi. Shu bilan birga, bank tizimlari ko‘plab kiberhujumlarga duch keladi: ma’lumotlarni o‘g‘irlash, firibgarlik, xizmatni to‘xtatish hujumlari (DoS) va boshqa tahdidlar. Axborot xavfsizligi bu muammolarga qarshi samarali choralar ko‘rish imkonini beradi.</p>
+    <p><strong>1.2. Maqsad va vazifalar:</strong></p>
+    <ul>
+        <li><strong>Maqsad:</strong> Bank tizimida axborot xavfsizligini ta’minlaydigan Python dasturini yaratish.</li>
+        <li><strong>Vazifalar:</strong></li>
+        <ul>
+            <li>Bank tizimi va xavfsizlik tahdidlarini o‘rganish</li>
+            <li>Axborot xavfsizligini ta’minlash usullarini aniqlash</li>
+            <li>Python dasturida xavfsizlikni nazorat qilish modulini ishlab chiqish</li>
+            <li>Dastur samaradorligini test qilish va natijalarni tahlil qilish</li>
+        </ul>
+    </ul>
+    <p><strong>1.3. Tadqiqot obyekti va predmeti:</strong></p>
+    <ul>
+        <li><strong>Obyekt:</strong> Bank tizimlari va ularning axborot xavfsizligi.</li>
+        <li><strong>Predmet:</strong> Python dasturi orqali bank tizimining xavfsizligini nazorat qilish.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. Nazariy qism</h2>
+    <p><strong>2.1. Bank tizimi va axborot xavfsizligi:</strong> Bank tizimi mijozlar hisob raqamlarini boshqaradi, mablag‘larni o'tkazadi va kredit operatsiyalarini amalga oshiradi. Shu sababli ma’lumotlarning maxfiyligi, yaxlitligi va mavjudligi juda muhim.</p>
+    <p><strong>Axborot xavfsizligi asosiy tamoyillari:</strong></p>
+    <ul>
+        <li>Maxfiylik (Confidentiality)</li>
+        <li>Yaxlitlik (Integrity)</li>
+        <li>Mavjudlik (Availability)</li>
+    </ul>
+    <p><strong>2.2. Bank tizimlaridagi xavfsizlik tahdidlari:</strong></p>
+    <ul>
+        <li>Firibgarlik va phishing hujumlari</li>
+        <li>Ma’lumotlarni o‘g‘irlash (data breach)</li>
+        <li>DDoS hujumlari</li>
+        <li>Ichki xodimlar tomonidan xavfsizlikni buzish</li>
+    </ul>
+    <p><strong>2.3. Axborot xavfsizligini ta’minlash usullari:</strong></p>
+    <ul>
+        <li>Shifrlash (Encryption)</li>
+        <li>Avtorizatsiya va autentifikatsiya</li>
+        <li>Firewall va tarmoq xavfsizligi</li>
+        <li>Loglash va monitoring</li>
+    </ul>
+    <p><strong>2.4. Python dasturlash tilida xavfsizlikni amalga oshirish:</strong> Python axborot xavfsizligini ta’minlash uchun qulay kutubxonalarga ega: <code>hashlib</code> (hash qilish), <code>cryptography</code> (shifrlash), <code>Django</code> (web xavfsizligi).</p>
+</section>
+
+<section>
+    <h2>3. Amaliy qism</h2>
+    <p><strong>3.1. Parolni hash qilish:</strong></p>
+    <pre>
+import hashlib
+
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+user_password = "mypassword123"
+hashed = hash_password(user_password)
+print(f"Hashlangan parol: {hashed}")
+    </pre>
+
+    <p><strong>3.2. Ma’lumotlarni shifrlash:</strong></p>
+    <pre>
+from cryptography.fernet import Fernet
+
+key = Fernet.generate_key()
+cipher = Fernet(key)
+
+data = b"Bank balans: 1000 USD"
+encrypted = cipher.encrypt(data)
+print(f"Shifrlangan: {encrypted}")
+
+decrypted = cipher.decrypt(encrypted)
+print(f"Asl ma’lumot: {decrypted.decode()}")
+    </pre>
+
+    <p><strong>3.3. Foydalanuvchi autentifikatsiyasi:</strong></p>
+    <pre>
+import sqlite3
+import hashlib
+
+conn = sqlite3.connect('bank.db')
+cursor = conn.cursor()
+
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS users(
+    id INTEGER PRIMARY KEY,
+    username TEXT,
+    password TEXT
+)
+''')
+
+def add_user(username, password):
+    hashed = hashlib.sha256(password.encode()).hexdigest()
+    cursor.execute('INSERT INTO users(username, password) VALUES (?, ?)', (username, hashed))
+    conn.commit()
+
+def authenticate(username, password):
+    hashed = hashlib.sha256(password.encode()).hexdigest()
+    cursor.execute('SELECT * FROM users WHERE username=? AND password=?', (username, hashed))
+    return cursor.fetchone() is not None
+    </pre>
+</section>
+
+<section>
+    <h2>4. Xulosa</h2>
+    <p>Diplom ishida bank tizimi uchun axborot xavfsizligini ta’minlovchi Python dasturi ishlab chiqildi. Parolni hash qilish, ma’lumotlarni shifrlash va foydalanuvchi autentifikatsiyasi modullari yaratildi. Loyihaning natijalari bank tizimlarida xavfsizlikni oshirishga yordam beradi.</p>
+</section>
+
+<section>
+    <h2>5. Foydalanilgan adabiyotlar</h2>
+    <ol>
+        <li>Stallings, W. Cryptography and Network Security. 2022.</li>
+        <li>Al Sweigart, Automate the Boring Stuff with Python. 2019.</li>
+        <li>Python Documentation: <a href="https://docs.python.org/3/" target="_blank">https://docs.python.org/3/</a></li>
+        <li>Django Documentation: <a href="https://docs.djangoproject.com/" target="_blank">https://docs.djangoproject.com/</a></li>
+    </ol>
+</section>
+
+</body>
+</html>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f4f4f4;
+        color: #333;
+    }
+    h1, h2, h3 {
+        color: #2c3e50;
+        text-align: center; /* sarlavhalarni markazga qo‘yish */
+    }
+    pre {
+        background-color: #e8e8e8;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+    section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .back-button {
+        display: block;
+        margin: 20px auto; /* markazga qo‘yish */
+        padding: 10px 20px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+</style>
+
+<section class="flex justify-start items-center p-4 md:p-8">
+    <button onclick="history.back()"
+        class="bg-gray-200 text-gray-800 py-2 px-6 rounded-full shadow-md transition-all duration-300
+               hover:bg-gray-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75
+               flex items-center space-x-2">
+        <i class="fas fa-arrow-left"></i>
+        <span>Orqaga</span>
+    </button>
+</section>
+

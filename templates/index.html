@@ -1,0 +1,292 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abduvakil - Bosh sahifa</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+          --brand: #8b5cf6; /* Siyohrang */
+          --hover-brand: #8b5cf6; /* Siyohrangni to'qroq varianti */
+          --ink: #111827;
+          --muted: #6b7280;
+        }
+
+        body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background-color: #f3f4f6; }
+
+        .bg-brand { background-color: var(--brand); }
+        .bg-hover-brand:hover { background-color: var(--hover-brand); }
+        .text-brand { color: var(--brand); }
+        .text-ink { color: var(--ink); }
+        .text-muted { color: var(--muted); }
+        .border-brand { border-color: var(--brand); }
+        .border-t-brand { border-top-color: var(--brand); }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0;
+            background: #fff;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .hero {
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            background-color: var(--brand);
+        }
+        .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; }
+        .hero-sub { color: #e5e7eb; max-width: 720px; margin: 0 auto; }
+        #typing-text {
+            border-right: 2px solid white;
+        }
+
+        .card-hover-effect {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(107,33,168,0.3);
+        }
+    </style>
+</head>
+<body class="text-ink">
+
+<section id="hero" class="hero relative" {% if bosh_sahifa and bosh_sahifa.kontent_rasm %}
+         style="background-image: url('{{ bosh_sahifa.kontent_rasm.url }}');" {% endif %}>
+    <div class="absolute inset-0 z-0 bg-brand opacity-90"></div>
+    <nav class="absolute top-0 left-0 w-full z-10 bg-gray-900">
+        <ul class="flex flex-wrap justify-end gap-x-6 gap-y-2 p-4 md:px-8 text-sm font-semibold text-white">
+            <li><a href="{% url 'index' %}" class="nav-link relative pb-1   text-white">Bosh sahifa</a></li>
+            <li><a href="{% url 'about' %}" class="nav-link relative pb-1 hover:text-white active">Biz haqimizda</a>
+            </li>
+            <li><a href="{% url 'services' %}" class="nav-link relative pb-1 hover:text-white">Xizmatlar</a></li>
+            <li><a href="{% url 'prices' %}" class="nav-link relative pb-1 hover:text-white">Narxlar</a></li>
+            <li><a href="{% url 'contact' %}" class="nav-link relative pb-1 hover:text-white">Aloqa</a></li>
+        </ul>
+    </nav>
+
+    <nav class="absolute top-0 left-0 w-full z-10 bg-brand">
+        <ul class="flex flex-wrap justify-end gap-x-6 gap-y-2 p-4 md:px-8 text-sm font-semibold text-white">
+            <li><a href="{% url 'index' %}" class="nav-link relative pb-1 text-white active">Bosh sahifa</a></li>
+            <li><a href="{% url 'about' %}" class="nav-link relative pb-1 hover:text-white">Biz haqimizda</a></li>
+            <li><a href="{% url 'services' %}" class="nav-link relative pb-1 hover:text-white">Xizmatlar</a></li>
+            <li><a href="{% url 'prices' %}" class="nav-link relative pb-1 hover:text-white">Narxlar</a></li>
+            <li><a href="{% url 'contact' %}" class="nav-link relative pb-1 hover:text-white">Aloqa</a></li>
+        </ul>
+    </nav>
+    <div class="main-content relative z-10 flex flex-col items-center justify-center p-4 text-center">
+        <h1 class="hero-title font-bold text-4xl md:text-5xl">{% if bosh_sahifa %}{{ bosh_sahifa.sarlavha }}
+            {% endif %}</h1>
+        <p id="typing-text" class="...">
+            {% if bosh_sahifa %}{{ bosh_sahifa.quyi_matn }}{% else %}Assalomu alaykum...{% endif %}
+        </p>
+    </div>
+</section>
+
+<div class="container mx-auto px-4 py-12 lg:py-24 max-w-6xl">
+
+    <section id="diplom"
+             class="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-3xl shadow-lg my-8 card-hover-effect text-white">
+        <h2 class="text-3xl font-bold mb-4 border-b border-white/30 pb-2">🎓 Diplom ishlari</h2>
+
+        <ul class="list-none p-0 m-0 space-y-4">
+            <!-- 1-chi tugma -->
+            <li>
+                <a href="{% url 'diplom' %}"
+                   class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                    📄 Diplom ishlari
+                </a>
+            </li>
+
+            <!-- 2-chi tugma -->
+            <li>
+                <a href="{% url 'guidelines' %}"
+                   class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                    📘 Diplom tayyorlash qo‘llanma
+                </a>
+            </li>
+
+            <!-- 3-chi tugma -->
+            <li>
+                <a href="{% url 'topics' %}"
+                   class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                    📝 Diplom mavzular
+                </a>
+            </li>
+        </ul>
+
+
+        <section id="kurs"
+                 class="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-3xl shadow-lg my-8 card-hover-effect text-white">
+            <h2 class="text-3xl font-bold mb-4 border-b border-white/30 pb-2">📚 Kurs ishlari</h2>
+            <ul class="list-none p-0 m-0 space-y-4">
+                <li>
+                    <a href="{% url 'kurs_ishi' %}"
+                       class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                        📄 Kurs ishi
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'kurs_ishi_tartibi' %}"
+                       class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                        📘 Kurs ishi tayyorlash tartibi
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section id="salyad"
+                 class="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-3xl shadow-lg my-8 card-hover-effect text-white">
+            <h2 class="text-3xl font-bold mb-4 border-b border-white/30 pb-2">💡 Salyadlar</h2>
+            <ul class="list-none p-0 m-0 space-y-4">
+                <li>
+                    <a href="{% url 'salyad_tayyorlash' %}"
+                       class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                        📊 Salyad tayyorlash
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'salyad_maslahatlar' %}"
+                       class="block py-3 px-4 bg-white/10 rounded-lg font-medium cursor-pointer transition duration-300 hover:bg-white hover:text-purple-600">
+                        💬 Salyad tayyorlash bo‘yicha maslahatlar
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section id="portfolio" class="py-12 lg:py-24 bg-gray-100 rounded-2xl shadow-lg">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-10">
+                    <h2 class="font-bold text-brand text-3xl">Qilgan Ishlarim</h2>
+                    <p class="text-muted mt-2">Bu yerda men qilgan loyihalarimdan ba'zilari keltirilgan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for loyiha in loyihalar %}
+                    <div class="bg-white rounded-2xl shadow-lg card-hover-effect h-full flex flex-col">
+                        {% if loyiha.rasm %}
+                        <img src="{{ loyiha.rasm.url }}" class="w-full rounded-t-2xl object-cover h-48"
+                             alt="{{ loyiha.nomi }}">
+                        {% endif %}
+                        <div class="p-6 flex flex-col flex-1">
+                            <h5 class="text-xl font-bold mb-2">{{ loyiha.nomi }}</h5>
+                            <p class="text-muted text-sm flex-1">{{ loyiha.tavsif|truncatewords:20 }}</p>
+                            {% if loyiha.link %}
+                            <a href="{{ loyiha.link }}"
+                               class="mt-4 px-6 py-2 bg-brand bg-hover-brand text-white font-semibold rounded-lg transition shadow-md hover:shadow-xl self-start"
+                               target="_blank">Ishni ko‘rish</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-span-full text-center p-8">
+                        <p class="text-muted">Hozircha portfolio loyihalari mavjud emas.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="contact"
+                 class="flex flex-col md:flex-row gap-10 mt-12 p-8 bg-white rounded-2xl shadow-lg card-hover-effect">
+            <div class="flex-1">
+                <h2 class="text-2xl font-bold text-brand mb-4">Biz bilan bog‘laning</h2>
+                <form action="{% url 'contact' %}" method="POST" class="flex flex-col gap-4 max-w-md">
+                    {% csrf_token %}
+                    <input type="text" name="name" placeholder="Ismingiz" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand" style="color: black"/>
+                    <input type="email" name="email" placeholder="Emailingiz" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand" style="color: black"/>
+                    <textarea name="message" rows="5" placeholder="Xabaringiz" required
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand" style="color: black"></textarea>
+                    <button type="submit"
+                            class="px-6 py-3 bg-brand bg-hover-brand text-white font-semibold rounded-lg transition shadow-md hover:shadow-xl">
+                        Yuborish
+                    </button>
+                </form>
+                <div class="mt-6 flex gap-6">
+                    <a href="https://t.me/lostpixel_uzb" target="_blank" title="Telegram"
+                       class="w-10 h-10 transition hover:scale-110">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram"
+                             class="w-full h-full">
+                    </a>
+                    <a href="https://www.instagram.com/_a.tolegenov_" target="_blank" title="Instagram"
+                       class="w-10 h-10 transition hover:scale-110">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                             alt="Instagram"
+                             class="w-full h-full">
+                    </a>
+                </div>
+            </div>
+            <div class="flex-1 mt-6 md:mt-0">
+                <h3 class="text-2xl font-bold text-ink mb-4">Aloqa haqida</h3>
+                <p class="text-muted">
+                    Biz bilan bog‘lanish orqali siz diplom ishlari, kurs ishlari va boshqa xizmatlarimiz haqida batafsil
+                    ma’lumot olishingiz mumkin.
+                    Telegram yoki Instagram orqali ham tezkor javob olishingiz mumkin.
+                </p>
+            </div>
+        </section>
+    </section>
+</div>
+
+<footer class="text-center text-gray-300 text-sm py-8 bg-gray-900">
+    <p>© <span id="year"></span> Talabalar uchun Resurslar. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+    const texts = ["Assalomu alykum", "Buyerda siz", "slaydlar, prezentatsya", "Diplom ishi", "kurs ishi", "yana turlicha hizmatlarga", "Buyurtma berishingiz mumkun!!"];
+    let textIndex = 0;
+    let charIndex = 0;
+    let typingSpeed = 90;
+    let erasingSpeed = 40;
+    let delayBetween = 1000;
+
+    const textElement = document.getElementById("typing-text");
+
+    function type() {
+      if (charIndex < texts[textIndex].length) {
+        textElement.textContent += texts[textIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingSpeed);
+      } else {
+        setTimeout(erase, delayBetween);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        textElement.textContent = texts[textIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, erasingSpeed);
+      } else {
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(type, typingSpeed);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (texts.length) type();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

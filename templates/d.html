@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplom ishi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 min-h-screen flex items-center justify-center text-gray-900">
+
+    <div class="container mx-auto px-6 py-12 max-w-3xl">
+        <!-- Card -->
+        <div class="bg-white/90 backdrop-blur-lg shadow-2xl rounded-2xl p-10 text-center">
+
+            <!-- Title -->
+            <h1 class="text-4xl font-extrabold text-indigo-700 mb-6">
+                Diplom ishi
+            </h1>
+
+            <!-- Description -->
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                Talabalarga <span class="font-semibold text-indigo-600">yuqori sifatli diplom ishlarini</span> tayyorlab beramiz.
+                Bizning jamoa ilmiy asoslangan, original va talablarga mos ishlanmalar yaratadi.
+                Sizning muvaffaqiyatingiz – bizning vazifamiz!
+            </p>
+
+            <!-- Benefits -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-8">
+                <div class="bg-indigo-50 p-4 rounded-xl shadow-sm">
+                    <h3 class="font-semibold text-indigo-700">✅ Ilmiy asoslangan</h3>
+                    <p class="text-gray-600 text-sm">Eng so‘nggi manbalar va metodlar asosida.</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl shadow-sm">
+                    <h3 class="font-semibold text-indigo-700">✅ Original ishlar</h3>
+                    <p class="text-gray-600 text-sm">Plagiatsiz va talablarga mos yozilgan.</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl shadow-sm">
+                    <h3 class="font-semibold text-indigo-700">✅ Tezkor xizmat</h3>
+                    <p class="text-gray-600 text-sm">Qisqa muddatda sifatli bajarib beramiz.</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl shadow-sm">
+                    <h3 class="font-semibold text-indigo-700">✅ To‘liq qo‘llab-quvvatlash</h3>
+                    <p class="text-gray-600 text-sm">Har bir bosqichda maslahat va yordam.</p>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="{% url 'contact' %}"
+                   class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg transition">
+                    📩 Aloqaga chiqish
+                </a>
+                <a href="{% url 'services' %}"
+                   class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-xl transition">
+                    ← Orqaga
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

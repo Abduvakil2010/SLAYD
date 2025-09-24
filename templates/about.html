@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Biz haqimizda — Abduvakil</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+          --brand: #8b5cf6; /* light purple */
+          --hover-brand: #6366f1; /* indigo */
+          --ink: #111827;
+          --muted: #6b7280;
+        }
+
+        body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background-color: #f3f4f6; }
+
+        .bg-brand { background-color: var(--brand); }
+        .bg-hover-brand:hover { background-color: var(--hover-brand); }
+        .text-brand { color: var(--brand); }
+        .text-ink { color: var(--ink); }
+        .text-muted { color: var(--muted); }
+        .border-brand { border-color: var(--brand); }
+        .border-t-brand { border-top-color: var(--brand); }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0;
+            background: #fff;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .hero {
+            position: relative;
+            min-height: 60vh;
+            background: url('{% static "img/hero-about.jpg" %}') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero .overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,.55);
+        }
+        .hero-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin: 8px 0; }
+        .hero-sub { color: #e5e7eb; max-width: 720px; margin: 0 auto; }
+
+        .card-hover-effect {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.3);
+        }
+    </style>
+</head>
+<body class="text-ink">
+<!-- Hero va navigatsiya -->
+<section id="hero" class="relative">
+    <div class="absolute inset-0 z-0 bg-brand"></div>
+    <div class="absolute inset-0 z-10 flex flex-col h-full">
+        <nav class="w-full shadow-lg">
+            <ul class="flex flex-wrap justify-end gap-x-6 gap-y-2 p-4 md:px-8 text-sm font-semibold text-white">
+                <li><a href="{% url 'index' %}" class="nav-link relative pb-1 hover:text-white">Bosh sahifa</a></li>
+                <li><a href="{% url 'about' %}" class="nav-link relative pb-1 text-white active">Biz haqimizda</a></li>
+                <li><a href="{% url 'services' %}" class="nav-link relative pb-1 hover:text-white">Xizmatlar</a></li>
+                <li><a href="{% url 'prices' %}" class="nav-link relative pb-1 hover:text-white">Narxlar</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-link relative pb-1 hover:text-white">Aloqa</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex-1 flex flex-col items-center justify-center p-4">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl lg:text-5xl font-bold leading-tight">Biz haqimizda</h1>
+                <p class="mt-4 text-white max-w-2xl mx-auto">
+                    Talabalar uchun diplom, kurs ishi, slayd va boshqa o‘quv resurslarini sifatli, tez va ishonchli
+                    tarzda tayyorlab beramiz.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Remove the linear-gradient from #hero */
+    #hero {
+        position: relative;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        /* This makes the whole section use the defined brand color */
+        background-color: var(--brand);
+    }
+
+    /* Adjust nav-link hover colors to be white */
+    .nav-link::after {
+        background: #fff;
+    }
+    .nav-link.active::after {
+        width: 100%;
+    }
+</style>
+
+<section class="py-12 lg:py-24">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="card-soft bg-white p-6 rounded-2xl shadow-lg h-full card-hover-effect">
+                <h2 class="text-2xl font-bold text-brand mb-4">Biz haqimizda</h2>
+                <p class="text-muted leading-relaxed">Har bir talaba ishini muddatida va talablarga mos qilib
+                    yakunlashiga ko‘maklashish. Biz matn
+                    tahriri, rasmiylashtirish, taqdimot, bibliografiya va himoya uchun tayyorgarlik bo‘yicha yordam
+                    beramiz.</p>
+                <ul class="mt-3 mb-0 list-disc list-inside text-muted">
+                    <li>Diplom / Kurs ishlari uchun andoza va shablonlar</li>
+                    <li>Slayd va taqdimot dizayni</li>
+                    <li>Matnni tekshirish va plagiatga tayyorgarlik</li>
+                </ul>
+            </div>
+            <div class="card-soft bg-white p-6 rounded-2xl shadow-lg h-full card-hover-effect">
+                <h2 class="text-2xl font-bold text-brand mb-4">Nega biz?</h2>
+                <p class="text-muted leading-relaxed">Soddalik, aniq reja va aloqa. Buyurtma holatini doimiy xabardor
+                    qilib boramiz va kerakli
+                    o‘zgartirishlarni tez kiritamiz.</p>
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div class="stat text-center p-4 rounded-xl border border-gray-200">
+                        <div class="text-4xl font-extrabold text-brand">500+</div>
+                        <div class="text-muted text-sm mt-1">tayyor ish</div>
+                    </div>
+                    <div class="stat text-center p-4 rounded-xl border border-gray-200">
+                        <div class="text-4xl font-extrabold text-brand">4.9★</div>
+                        <div class="text-muted text-sm mt-1">mijoz bahosi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-12 lg:py-24 bg-gray-100">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-3xl font-bold text-brand text-center mb-6">Ish jarayoni</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card-soft bg-white p-6 rounded-2xl shadow-lg h-full card-hover-effect border-t-4 border-brand">
+                <h5 class="font-bold text-xl mb-2 text-brand">1) Texnik topshiriq</h5>
+                <p class="text-muted text-sm">Fakultet talablari, mavzu, hajm va muddatni aniqlab olamiz.</p>
+            </div>
+            <div class="card-soft bg-white p-6 rounded-2xl shadow-lg h-full card-hover-effect border-t-4 border-brand">
+                <h5 class="font-bold text-xl mb-2 text-brand">2) Tayyorlash</h5>
+                <p class="text-muted text-sm">Matn, rasm, jadval va slaydlar ishlab chiqiladi, oraliq natijalar
+                    jo‘natiladi.</p>
+            </div>
+            <div class="card-soft bg-white p-6 rounded-2xl shadow-lg h-full card-hover-effect border-t-4 border-brand">
+                <h5 class="font-bold text-xl mb-2 text-brand">3) Topshirish</h5>
+                <p class="text-muted text-sm">Yakuniy fayllar, himoya uchun maslahatlar va kerak bo‘lsa tuzatishlar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="team" class="py-12 lg:py-24">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <!-- Sarlavha -->
+        <h2 class="text-3xl font-bold text-brand text-center mb-6">
+            Aloqa va hamkorlik
+        </h2>
+
+        <!-- Kartochka -->
+        <div class="card-soft bg-white p-8 rounded-2xl shadow-lg">
+            <p class="text-muted mb-4">
+                Savollar bormi? G‘oya yoki buyurtma yubormoqchimisiz?
+                Biz bilan bog‘laning — sizga mos yechim taklif qilamiz.
+            </p>
+
+            <!-- Tugmalar -->
+            <div class="flex flex-wrap gap-4 justify-center">
+                <!-- Aloqa sahifasi -->
+                <a href="{% url 'contact' %}"
+                   class="px-6 py-3 bg-brand bg-hover-brand text-white font-semibold rounded-lg transition shadow-md hover:shadow-xl">
+                    Aloqa sahifasi
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/lostpixel_uzb" target="_blank"
+                   class="px-6 py-3 border border-brand text-brand font-semibold rounded-lg transition hover:bg-brand hover:text-white">
+                    Telegram
+                </a>
+
+                <!-- Bosh sahifa -->
+                <a href="{% url 'index' %}"
+                   class="px-6 py-3 border border-gray-400 text-gray-600 font-semibold rounded-lg transition hover:bg-gray-400 hover:text-white">
+                    Bosh sahifa
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="text-center text-gray-300 text-sm py-8 bg-gray-900">
+    © <span id="year"></span> Abduvakil — Talabalar uchun resurslar. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
